@@ -57,8 +57,7 @@ jobs:
       - name: Run Tests
         run: echo "Running Application Tests"
 
-      - name: Check Job Status
-        run: echo "Job Status: ${{ job.status }}"
+  
 
   deploy:
     name: Deploy Application
