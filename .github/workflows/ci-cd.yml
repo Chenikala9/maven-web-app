@@ -39,14 +39,13 @@ jobs:
       - name: Display Runner
         run: |
           echo "Operating System: ${{ runner.os }}"
-          echo "Runner Name: ${{ runner.name }}"
 
       - name: Generate Build Version
         id: version
         run: echo "app_version=1.0.0" >> "$GITHUB_OUTPUT"
 
       - name: Display Build Version
-        run: echo ' "Version: ${{ steps.version.outputs.app_version }}" '
+        run: echo "Version: ${{ steps.version.outputs.app_version }}"
 
       - name: Build Application
         run: echo "Building Login Application"
@@ -71,7 +70,7 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
 
-    if: ${{ github.ref == 'refs/heads/master' && github.event_name == 'push' }}
+    if: github.ref == 'refs/heads/master' && github.event_name == 'push'
 
     steps:
       - name: Checkout Code
