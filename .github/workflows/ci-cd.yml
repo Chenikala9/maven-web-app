@@ -1,0 +1,74 @@
+
+name: Login Application CI-CD
+
+on:
+  push:
+    branches:
+      - master
+      - develop
+
+  pull_request:
+    branches:
+      - main
+
+env:
+  APP_NAME: login-app
+  ENVIRONMENT: development
+
+jobs:
+
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Repository Information
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref }}"
+          echo "Event: ${{ github.event_name }}"
+
+      - name: Display Environment
+        run: |
+          echo "Application: ${{ env.APP_NAME }}"
+          echo "Environment: ${{ env.ENVIRONMENT }}"
+
+      - name: Display Runner
+        run: |
+          echo "OS: ${{ runner.os }}"
+
+      - name: Generate Build Version
+        id: version
+        run: echo "app_version=1.0.0" >> "$GITHUB_OUTPUT"
+
+      - name: Display Build Version
+        run: echo "${{ steps.version.outputs.app_version }}"
+
+      - name: Build Application
+        run: echo "Building Login Application"
+
+  test:
+    name: Test Application
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run Tests
+        run: echo "Running Application Tests"
+
+      - name: Check Job Status
+        run: echo "Job Status: ${{ job.status }}"
+
+  deploy:
+    name: Deploy Application
+    needs: test
+    runs-on: ubuntu-latest
+
+    if: ${{ github.ref == 'refs/heads/master' && github.event_name == 'push' }}
+
+    steps:
+      - name: Deploy
+        run: echo "Deploying Login Application"
+
+      - name: Deployment Status
+        run: echo "Deployment Completed"
