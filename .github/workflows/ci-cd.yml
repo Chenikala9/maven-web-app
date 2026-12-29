@@ -35,7 +35,7 @@ jobs:
         run: |
           echo "Application: ${{ env.APP_NAME }}"
           echo "Environment: ${{ env.ENVIRONMENT }}"
-
+          echo " repo: ${{github.actor }}"
       - name: Display Runner
         run: |
           echo "Operating System: ${{ runner.os }}"
