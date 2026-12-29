@@ -74,4 +74,4 @@ jobs:
         run: echo "Deploying Login Application"
 
       - name: Deployment Status
-        run: echo "Deployment Completed"
+        run: echo "Deployment has Completed"
