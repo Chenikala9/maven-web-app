@@ -9,7 +9,7 @@ on:
 
   pull_request:
     branches:
-      - main
+      - master
 
 env:
   APP_NAME: login-app
@@ -22,6 +22,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
       - name: Display Repository Information
         run: |
           echo "Repository: ${{ github.repository }}"
@@ -35,14 +38,15 @@ jobs:
 
       - name: Display Runner
         run: |
-          echo "OS: ${{ runner.os }}"
+          echo "Operating System: ${{ runner.os }}"
+          echo "Runner Name: ${{ runner.name }}"
 
       - name: Generate Build Version
         id: version
         run: echo "app_version=1.0.0" >> "$GITHUB_OUTPUT"
 
       - name: Display Build Version
-        run: echo "${{ steps.version.outputs.app_version }}"
+        run: echo "Version: ${{ steps.version.outputs.app_version }}"
 
       - name: Build Application
         run: echo "Building Login Application"
@@ -53,6 +57,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
       - name: Run Tests
         run: echo "Running Application Tests"
 
@@ -67,7 +74,10 @@ jobs:
     if: ${{ github.ref == 'refs/heads/master' && github.event_name == 'push' }}
 
     steps:
-      - name: Deploy
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy Application
         run: echo "Deploying Login Application"
 
       - name: Deployment Status
