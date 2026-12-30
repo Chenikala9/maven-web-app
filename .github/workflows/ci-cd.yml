@@ -16,6 +16,7 @@ jobs:
     runs-on: [self-hosted, Linux, X64]
 
     steps:
+
       # Step 1: Checkout source code
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -61,30 +62,36 @@ jobs:
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ secrets.AWS_REGION }}
+          aws-region: ap-south-1
 
       # Step 9: Login to Amazon ECR
       - name: Login to Amazon ECR
         if: github.event_name == 'push'
         uses: aws-actions/amazon-ecr-login@v2
 
-      # Step 10: Build Docker Image
+      # Step 10: Build Docker image
       - name: Build Docker Image
         if: github.event_name == 'push'
         run: |
           docker build -t maven-web-app:latest .
 
-      # Step 11: Tag Docker Image
+      # Step 11: Tag Docker image
       - name: Tag Docker Image
         if: github.event_name == 'push'
         run: |
           docker tag maven-web-app:latest \
-          ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com/maven-web-app:latest
+          725478841688.dkr.ecr.ap-south-1.amazonaws.com/maven-web-app:latest
 
-      # Step 12: Push Docker Image to ECR
+      # Step 12: Push Docker image to ECR
       - name: Push Docker Image to ECR
         if: github.event_name == 'push'
         run: |
           docker push \
-          ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com/maven-web-app:latest
+          725478841688.dkr.ecr.ap-south-1.amazonaws.com/maven-web-app:latest
 
+      # Step 13: Verify Docker image
+      - name: Verify Docker Image
+        if: github.event_name == 'push'
+        run: |
+          docker images
+          echo "Docker image pushed to Amazon ECR successfully"
