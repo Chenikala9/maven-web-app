@@ -5,39 +5,51 @@ on:
   push:
     branches:
       - master
-      - feature
 
   pull_request:
     branches:
-      - main
+      - master
 
 jobs:
   build:
-    name: Build and Test Java Application
-    runs-on: ubuntu-latest
+    name: Java WAR Build on EC2
+    runs-on: [self-hosted, Linux, X64]
 
     steps:
       # Step 1: Checkout source code
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Step 2: Setup Java
-      - name: Setup Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
+      # Step 2: Runner information
+      - name: Runner Information
+        run: |
+          echo "Running on EC2 Self-Hosted VM"
+          hostname
+          whoami
+          uname -a
 
-      # Step 3: Compile and Test
-      - name: Build and Test
+      # Step 3: Check Java
+      - name: Check Java Version
+        run: java -version
+
+      # Step 4: Check Maven
+      - name: Check Maven Version
+        run: mvn -version
+
+      # Step 5: Build and test application
+      - name: Maven Build and Test
         run: mvn clean verify
 
-      # Step 4: Upload Build Artifact
-      - name: Upload war Artifact
+      # Step 6: Verify WAR file
+      - name: Verify WAR File
+        run: |
+          ls -lh target/*.war
+
+      # Step 7: Upload WAR artifact
+      - name: Upload WAR Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: java-application
+          name: java-web-application
           path: target/*.war
           if-no-files-found: error
           retention-days: 7
